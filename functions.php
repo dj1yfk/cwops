@@ -318,7 +318,7 @@ function was($c, $b) {
     }
     $ret .= "</h2>"; 
 
-    $q = mysqli_query($db, "SELECT `was`, `nr`, hiscall, date, band from cwops_log where `mycall`='$c' and nr > 0 and LENGTH(`was`) = 2 $band group by `was`");
+    $q = mysqli_query($db, "SELECT `was`, `nr`, hiscall, date, band from cwops_log where dxcc in (110, 6, 291) and `mycall`='$c' and nr > 0 and LENGTH(`was`) = 2 $band group by `was`");
     if(!$q) {
         echo mysqli_error($db);
     }
